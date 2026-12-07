@@ -1,0 +1,48 @@
+plugins {
+    // Revisa la última versión en https://projects.neoforged.net/neoforged/ModDevGradle
+    id 'net.neoforged.moddev' version '2.0.80'
+}
+
+version = mod_version
+group = mod_group
+base { archivesName = mod_id }
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+neoForge {
+    version = neo_version
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+    }
+
+    mods {
+        custommusic {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    // Decodificadores MP3 y OGG para javax.sound (se incluyen dentro del jar del mod)
+    jarJar(implementation("com.googlecode.soundlibs:mp3spi:1.9.5.4")) {
+        version {
+            strictly '[1.9.5.4,2)'
+            prefer '1.9.5.4'
+        }
+    }
+    jarJar(implementation("com.googlecode.soundlibs:vorbisspi:1.0.3.3")) {
+        version {
+            strictly '[1.0.3.3,2)'
+            prefer '1.0.3.3'
+        }
+    }
+}

@@ -1,0 +1,27 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All rights reserved"
+showAsResourcePack = false
+
+[[mods]]
+modId = "custommusic"
+version = "1.0.0"
+displayName = "Custom Music"
+authors = "Tú"
+description = '''
+Reemplaza la música de Minecraft por canciones de tu carpeta .minecraft/Music/, según la zona en la que estés: Boss, Dungeon, Pillager, Village, Air, Island, Sea, Day, Night o Explore (respaldo de Day y Night).
+'''
+
+[[dependencies.custommusic]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.custommusic]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"

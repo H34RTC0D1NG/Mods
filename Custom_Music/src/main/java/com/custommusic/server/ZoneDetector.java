@@ -1,0 +1,125 @@
+package com.custommusic.server;
+
+import com.custommusic.network.ZonePayload;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Decide la zona del jugador (en el servidor, donde existen estructuras, biomas y entidades)
+ * y avisa al cliente solo cuando cambia.
+ */
+public final class ZoneDetector {
+    private ZoneDetector() {}
+
+    private static final int CHECK_INTERVAL_TICKS = 20;
+    private static final Map<UUID, String> LAST_ZONE = new HashMap<>();
+
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (player.tickCount % CHECK_INTERVAL_TICKS != 0) return;
+
+        String zone = detect(player);
+        if (!zone.equals(LAST_ZONE.get(player.getUUID()))) {
+            LAST_ZONE.put(player.getUUID(), zone);
+            PacketDistributor.sendToPlayer(player, new ZonePayload(zone));
+        }
+    }
+
+    /** Prioridad: Boss > Dungeon > Pillager > Village > Air > Island > Sea > Night/Day. */
+    public static String detect(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        BlockPos pos = player.blockPosition();
+
+        if (isNearBoss(player)) return "Boss";
+        if (isInDungeon(level, pos)) return "Dungeon";
+        if (isInStructure(level, pos, "minecraft", "pillager_outpost")) return "Pillager";
+        if (isInVillage(level, pos)) return "Village";
+        if (player.isFallFlying() || player.getAbilities().flying) return "Air";
+        if (isFloatingIsland(level, pos)) return "Island";
+        if (isAtSea(player, level, pos)) return "Sea";
+        return isNight(level) ? "Night" : "Day";
+    }
+
+    /** Estructuras en las que está el jugador (aldeas, estaciones de pillagers, etc.). */
+    private static List<ResourceLocation> structuresAt(ServerLevel level, BlockPos pos) {
+        Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        List<ResourceLocation> keys = new ArrayList<>();
+        for (Structure structure : level.structureManager().getAllStructuresAt(pos).keySet()) {
+            ResourceLocation key = registry.getKey(structure);
+            if (key != null) keys.add(key);
+        }
+        return keys;
+    }
+
+    private static boolean isInStructure(ServerLevel level, BlockPos pos, String namespace, String path) {
+        for (ResourceLocation key : structuresAt(level, pos)) {
+            if (key.getNamespace().equals(namespace) && key.getPath().equals(path)) return true;
+        }
+        return false;
+    }
+
+    /** Todas las aldeas vanilla empiezan por "village_" (plains, desert, savanna, snowy, taiga). */
+    private static boolean isInVillage(ServerLevel level, BlockPos pos) {
+        for (ResourceLocation key : structuresAt(level, pos)) {
+            if (key.getNamespace().equals("minecraft") && key.getPath().startsWith("village_")) return true;
+        }
+        return false;
+    }
+
+    /** Aproximación: hay un enemigo con 100 o más de vida a 40 bloques. */
+    private static boolean isNearBoss(ServerPlayer player) {
+        AABB area = player.getBoundingBox().inflate(40.0);
+        return !player.serverLevel().getEntitiesOfClass(LivingEntity.class, area,
+                e -> e instanceof Enemy && e.isAlive() && e.getMaxHealth() >= 100.0F).isEmpty();
+    }
+
+    /** Dentro de una estructura del mod Dungeon Crawl (namespace "dungeoncrawl"). */
+    private static boolean isInDungeon(ServerLevel level, BlockPos pos) {
+        for (ResourceLocation key : structuresAt(level, pos)) {
+            if (key.getNamespace().equals("dungeoncrawl")) return true;
+        }
+        return false;
+    }
+
+    /** Aproximación: estar alto (y >= 90) con aire durante 40 bloques bajo los pies. */
+    private static boolean isFloatingIsland(ServerLevel level, BlockPos pos) {
+        if (pos.getY() < 90) return false;
+        int lowest = Math.max(level.getMinBuildHeight(), pos.getY() - 40);
+        for (int y = pos.getY() - 1; y >= lowest; y--) {
+            BlockState state = level.getBlockState(new BlockPos(pos.getX(), y, pos.getZ()));
+            if (!state.isAir()) return false;
+        }
+        return true;
+    }
+
+    /** En el océano, nadando o navegando en bote. */
+    private static boolean isAtSea(ServerPlayer player, ServerLevel level, BlockPos pos) {
+        boolean onWaterOrBoat = player.isInWater() || player.getVehicle() instanceof Boat;
+        return onWaterOrBoat && level.getBiome(pos).is(BiomeTags.IS_OCEAN);
+    }
+
+    /** Noche vanilla: 13000 a 23000 ticks del ciclo de 24000. El resto es día. */
+    private static boolean isNight(ServerLevel level) {
+        long time = level.getDayTime() % 24000L;
+        return time >= 13000L && time < 23000L;
+    }
+}
