@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "artefactos:tomoberserker_inmortal"
+    },
+    "title": {
+      "translate": "advancement.artefactos.tomo_berserker.title"
+    },
+    "description": {
+      "translate": "advancement.artefactos.tomo_berserker.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "artefactos:root"
+}

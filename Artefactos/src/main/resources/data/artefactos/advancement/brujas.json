@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "artefactos:ojotabu_inmortal"
+    },
+    "title": {
+      "translate": "advancement.artefactos.brujas.title"
+    },
+    "description": {
+      "translate": "advancement.artefactos.brujas.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "artefactos:root"
+}

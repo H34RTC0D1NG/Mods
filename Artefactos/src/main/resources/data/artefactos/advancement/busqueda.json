@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "artefactos:fortuna_normal"
+    },
+    "title": {
+      "translate": "advancement.artefactos.busqueda.title"
+    },
+    "description": {
+      "translate": "advancement.artefactos.busqueda.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "artefactos:root"
+}

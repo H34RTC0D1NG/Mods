@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "artefactos:tomosonico_normal"
+    },
+    "title": {
+      "translate": "advancement.artefactos.invencible.title"
+    },
+    "description": {
+      "translate": "advancement.artefactos.invencible.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "artefactos:root"
+}

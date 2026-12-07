@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "artefactos:copa_epico"
+    },
+    "title": {
+      "translate": "advancement.artefactos.coleccionista.title"
+    },
+    "description": {
+      "translate": "advancement.artefactos.coleccionista.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "artefactos:root"
+}

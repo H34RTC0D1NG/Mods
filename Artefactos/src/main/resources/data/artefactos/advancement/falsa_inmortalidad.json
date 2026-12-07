@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "artefactos:inmortalidad_inmortal"
+    },
+    "title": {
+      "translate": "advancement.artefactos.falsa_inmortalidad.title"
+    },
+    "description": {
+      "translate": "advancement.artefactos.falsa_inmortalidad.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "artefactos:root"
+}

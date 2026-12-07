@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "artefactos:corona_inmortal"
+    },
+    "title": {
+      "translate": "advancement.artefactos.corona.title"
+    },
+    "description": {
+      "translate": "advancement.artefactos.corona.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "artefactos:root"
+}
