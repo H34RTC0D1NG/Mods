@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "artefactos:item/corona_epico"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "artefactos:corrupt": 1
+      },
+      "model": "artefactos:item/corona_epico_corrupt"
+    }
+  ]
+}
