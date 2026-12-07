@@ -1,0 +1,12 @@
+{
+    "item.spawnermod.spawner_key": "Spawner Key",
+
+    "gui.spawnermod.title": "Spawner Config",
+    "gui.spawnermod.speed": "Speed: %s",
+    "gui.spawnermod.speed.slow": "Slow",
+    "gui.spawnermod.speed.normal": "Normal",
+    "gui.spawnermod.speed.fast": "Fast",
+    "gui.spawnermod.speed.very_fast": "Very fast",
+    "gui.spawnermod.range": "Range: %s blocks",
+    "gui.spawnermod.done": "Done"
+}

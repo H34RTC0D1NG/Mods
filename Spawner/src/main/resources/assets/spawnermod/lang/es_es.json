@@ -1,0 +1,12 @@
+{
+    "item.spawnermod.spawner_key": "Llave de Generador",
+
+    "gui.spawnermod.title": "Configurar generador",
+    "gui.spawnermod.speed": "Velocidad: %s",
+    "gui.spawnermod.speed.slow": "Lenta",
+    "gui.spawnermod.speed.normal": "Normal",
+    "gui.spawnermod.speed.fast": "Rápida",
+    "gui.spawnermod.speed.very_fast": "Muy rápida",
+    "gui.spawnermod.range": "Rango: %s bloques",
+    "gui.spawnermod.done": "Listo"
+}
