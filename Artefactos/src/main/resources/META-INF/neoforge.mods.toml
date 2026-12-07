@@ -1,0 +1,33 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "artefactos"
+version = "1.0.0"
+displayName = "Artefactos"
+description = '''
+Objetos que se equipan como amuletos (Curios) y otorgan fuerza, defensa, vitalidad y mas.
+12 artefactos, 7 rarezas: Normal, Raro, Especial, Epico, Legendario, Divino e Inmortal.
+'''
+
+[[dependencies.artefactos]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.172,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.artefactos]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.artefactos]]
+modId = "curios"
+type = "required"
+versionRange = "[9.5.1,)"
+ordering = "NONE"
+side = "BOTH"
