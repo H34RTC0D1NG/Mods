@@ -1,0 +1,22 @@
+{
+  "item.espadas_rpg.hacha_del_berserker": "Hacha del Berserker",
+  "item.espadas_rpg.espada_de_los_caidos": "Espada de los Caídos",
+  "tooltip.espadas_rpg.hacha_del_berserker.damage": "Daño: 15",
+  "tooltip.espadas_rpg.hacha_del_berserker.active": "Habilidad activa: al estar al 10% de vida o menos entras en un estado Iracundo que aumenta tu fuerza en 800%.",
+  "tooltip.espadas_rpg.hacha_del_berserker.passive": "Habilidad pasiva: con el Artefacto La Bandera del Berserker equipado, aumenta el ataque base del arma en 10 puntos.",
+  "tooltip.espadas_rpg.hacha_del_berserker.orb": "Orbe del Caballero Desbocado: al activarse un Totem, aumenta el ataque en 120%.",
+  "tooltip.espadas_rpg.espada_de_los_caidos.damage": "Daño: 12",
+  "tooltip.espadas_rpg.espada_de_los_caidos.active": "Habilidad activa: al activarse el Totem, aumenta la velocidad de ataque en 60% y la probabilidad y daño crítico a 100% durante 20 s.",
+  "tooltip.espadas_rpg.espada_de_los_caidos.passive": "Habilidad pasiva: aumenta el ataque en 10 puntos solo mientras portas la Corona de los Caídos.",
+  "tooltip.espadas_rpg.espada_de_los_caidos.orb": "Orbe de los Caídos: al estar al 20% de vida, aumenta velocidad y velocidad de ataque en 80%.",
+  "advancement.espadas_rpg.el_final": "El Final",
+  "advancement.espadas_rpg.el_final.desc": "Termina el Camino del Berserker y vuélvete el Berserker",
+  "mission.espadas_rpg.el_camino_del_berseker": "El Camino Del Berseker",
+  "mission.espadas_rpg.el_tomo_del_berserker": "El Tomo Del Berserker",
+  "mission.espadas_rpg.los_fundamentos_del_berserker_i": "Los Fundamentos del Berserker I: Busca el Segundo Tomo del Berserker y vence a 20 Pillagers",
+  "mission.espadas_rpg.los_fundamentos_del_berserker_ii": "Los Fundamentos del Berserker II: Busca el Tercer Tomo del Berserker y vence a 30 Pillagers",
+  "mission.espadas_rpg.liberacion_del_kaos": "Liberación del Kaos",
+  "mission.espadas_rpg.el_camino_de_las_brujas": "El Camino De Las Brujas",
+  "mission.espadas_rpg.liberacion_de_los_caidos": "Liberación de los Caídos: Vence 5 Raids en diferentes aldeas",
+  "enchantment.espadas_rpg.furia_del_berserker": "Furia del Berserker"
+}

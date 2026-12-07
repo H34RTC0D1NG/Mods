@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": { "layer0": "espadas_rpg:item/espada_de_los_caidos" }
+}

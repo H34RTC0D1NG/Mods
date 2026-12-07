@@ -1,0 +1,17 @@
+{
+  "display": {
+    "icon": { "id": "espadas_rpg:hacha_del_berserker" },
+    "title": { "translate": "advancement.espadas_rpg.el_final" },
+    "description": { "translate": "advancement.espadas_rpg.el_final.desc" },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "obtenida": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": [ "espadas_rpg:hacha_del_berserker" ] } ] }
+    }
+  },
+  "requirements": [ [ "obtenida" ] ]
+}
