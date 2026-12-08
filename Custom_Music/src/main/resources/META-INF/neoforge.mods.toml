@@ -9,7 +9,7 @@ version = "1.0.0"
 displayName = "Custom Music"
 authors = "Tú"
 description = '''
-Reemplaza la música de Minecraft por canciones de tu carpeta .minecraft/Music/, según la zona en la que estés: Boss, Dungeon, Pillager, Village, Air, Island, Sea, Day, Night o Explore (respaldo de Day y Night).
+Reemplaza la música de Minecraft por canciones de tu carpeta .minecraft/Music/ (cualquier formato; los que Java no lee se decodifican con FFmpeg), según la zona en la que estés: Warden, Boss, Dungeon, Pillager, Village, End_City, Air, Island, Cave, Sea, Day, Night o Explore (respaldo de Day y Night).
 '''
 
 [[dependencies.custommusic]]

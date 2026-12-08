@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.vehicle.Boat;
@@ -44,17 +45,20 @@ public final class ZoneDetector {
         }
     }
 
-    /** Prioridad: Boss > Dungeon > Pillager > Village > Air > Island > Sea > Night/Day. */
+    /** Prioridad: Warden > Boss > Dungeon > Pillager > Village > End_City > Air > Island > Cave > Sea > Night/Day. */
     public static String detect(ServerPlayer player) {
         ServerLevel level = player.serverLevel();
         BlockPos pos = player.blockPosition();
 
+        if (isNearWarden(player)) return "Warden";
         if (isNearBoss(player)) return "Boss";
         if (isInDungeon(level, pos)) return "Dungeon";
         if (isInStructure(level, pos, "minecraft", "pillager_outpost")) return "Pillager";
         if (isInVillage(level, pos)) return "Village";
+        if (isInStructure(level, pos, "minecraft", "end_city")) return "End_City";
         if (player.isFallFlying() || player.getAbilities().flying) return "Air";
         if (isFloatingIsland(level, pos)) return "Island";
+        if (isInCave(level, pos)) return "Cave";
         if (isAtSea(player, level, pos)) return "Sea";
         return isNight(level) ? "Night" : "Day";
     }
@@ -85,6 +89,13 @@ public final class ZoneDetector {
         return false;
     }
 
+    /** Un Warden a menos de 40 bloques. */
+    private static boolean isNearWarden(ServerPlayer player) {
+        AABB area = player.getBoundingBox().inflate(40.0);
+        return !player.serverLevel().getEntitiesOfClass(LivingEntity.class, area,
+                e -> e.isAlive() && e.getType() == EntityType.WARDEN).isEmpty();
+    }
+
     /** Aproximación: hay un enemigo con 100 o más de vida a 40 bloques. */
     private static boolean isNearBoss(ServerPlayer player) {
         AABB area = player.getBoundingBox().inflate(40.0);
@@ -109,6 +120,11 @@ public final class ZoneDetector {
             if (!state.isAir()) return false;
         }
         return true;
+    }
+
+    /** Bajo tierra: sin ver el cielo y por debajo de la altura 60. */
+    private static boolean isInCave(ServerLevel level, BlockPos pos) {
+        return pos.getY() < 60 && !level.canSeeSky(pos);
     }
 
     /** En el océano, nadando o navegando en bote. */

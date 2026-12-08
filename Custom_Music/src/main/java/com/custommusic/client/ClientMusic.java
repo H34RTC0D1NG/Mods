@@ -13,7 +13,9 @@ import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.FloatControl;
 import javax.sound.sampled.SourceDataLine;
+import javax.sound.sampled.UnsupportedAudioFileException;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -22,15 +24,14 @@ import java.util.stream.Stream;
 
 /**
  * Reproduce canciones de .minecraft/Music/<Zona>/ en bucle aleatorio.
- * Cualquier archivo de la carpeta se intenta reproducir. Formatos soportados: mp3 y wav
- * (ogg no: mp3spi y vorbisspi no pueden cargarse juntos, ver build.gradle).
+ * Cualquier archivo de la carpeta se intenta reproducir (mp3, ogg, wav...).
  */
 @OnlyIn(Dist.CLIENT)
 public final class ClientMusic {
     private ClientMusic() {}
 
     private static final Logger LOGGER = LogUtils.getLogger();
-    public static final String[] ZONES = {"Boss", "Dungeon", "Pillager", "Village", "Air", "Island", "Sea", "Day", "Night", "Explore"};
+    public static final String[] ZONES = {"Warden", "Boss", "Dungeon", "Pillager", "Village", "End_City", "Air", "Island", "Cave", "Sea", "Day", "Night", "Explore"};
     private static final Random RANDOM = new Random();
 
     private static volatile Session session;
@@ -145,8 +146,17 @@ public final class ClientMusic {
     }
 
     private static void playFile(Path file, Session mine) throws Exception {
-        try (AudioInputStream source = AudioSystem.getAudioInputStream(file.toFile())) {
-            AudioFormat base = source.getFormat();
+        AudioInputStream source;
+        try {
+            source = AudioSystem.getAudioInputStream(file.toFile());
+        } catch (UnsupportedAudioFileException e) {
+            // Java no sabe leer este formato (mp4, m4a, flac, aac, opus...): lo decodifica FFmpeg.
+            playWithFfmpeg(file, mine);
+            return;
+        }
+
+        try (AudioInputStream in = source) {
+            AudioFormat base = in.getFormat();
             AudioFormat pcm = new AudioFormat(
                     AudioFormat.Encoding.PCM_SIGNED,
                     base.getSampleRate(),
@@ -156,22 +166,57 @@ public final class ClientMusic {
                     base.getSampleRate(),
                     false);
 
-            try (AudioInputStream decoded = AudioSystem.getAudioInputStream(pcm, source);
+            try (AudioInputStream decoded = AudioSystem.getAudioInputStream(pcm, in);
                  SourceDataLine line = AudioSystem.getSourceDataLine(pcm)) {
                 line.open(pcm);
                 line.start();
-
-                byte[] buffer = new byte[4096];
-                int read;
-                while (!mine.stopped && (read = decoded.read(buffer, 0, buffer.length)) != -1) {
-                    applyVolume(line);
-                    line.write(buffer, 0, read);
-                }
+                writeAll(decoded, line, mine);
                 if (!mine.stopped) {
                     line.drain();
                 }
                 line.stop();
             }
+        }
+    }
+
+    /**
+     * Decodifica cualquier formato con FFmpeg (debe estar instalado y en el PATH)
+     * y envía el audio PCM a la línea de sonido.
+     */
+    private static void playWithFfmpeg(Path file, Session mine) throws Exception {
+        ProcessBuilder builder = new ProcessBuilder(
+                "ffmpeg", "-v", "error", "-i", file.toAbsolutePath().toString(),
+                "-vn", "-f", "s16le", "-acodec", "pcm_s16le", "-ac", "2", "-ar", "44100", "-");
+        builder.redirectError(ProcessBuilder.Redirect.DISCARD);
+        Process process = builder.start();
+
+        AudioFormat pcm = new AudioFormat(44100.0F, 16, 2, true, false);
+        try (SourceDataLine line = AudioSystem.getSourceDataLine(pcm)) {
+            line.open(pcm);
+            line.start();
+            try (InputStream out = process.getInputStream()) {
+                byte[] buffer = new byte[4096];
+                int read;
+                while (!mine.stopped && (read = out.read(buffer, 0, buffer.length)) != -1) {
+                    applyVolume(line);
+                    line.write(buffer, 0, read);
+                }
+            } finally {
+                process.destroy();
+            }
+            if (!mine.stopped) {
+                line.drain();
+            }
+            line.stop();
+        }
+    }
+
+    private static void writeAll(AudioInputStream decoded, SourceDataLine line, Session mine) throws IOException {
+        byte[] buffer = new byte[4096];
+        int read;
+        while (!mine.stopped && (read = decoded.read(buffer, 0, buffer.length)) != -1) {
+            applyVolume(line);
+            line.write(buffer, 0, read);
         }
     }
 

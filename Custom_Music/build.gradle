@@ -30,18 +30,3 @@ neoForge {
         }
     }
 }
-
-dependencies {
-    // Decodificador MP3 para javax.sound (se incluye dentro del jar del mod).
-    //
-    // OJO: NO agregar también vorbisspi. mp3spi y vorbisspi traen cada uno el paquete
-    // javazoom.spi, y al cargarlos juntos Java aborta el arranque con:
-    //   "Modules mp3spi and vorbisspi export package javazoom.spi to module ..."
-    // Por eso este mod solo soporta MP3 y WAV. Convierte tus .ogg a .mp3.
-    jarJar(implementation("com.googlecode.soundlibs:mp3spi:1.9.5.4")) {
-        version {
-            strictly '[1.9.5.4,2)'
-            prefer '1.9.5.4'
-        }
-    }
-}
