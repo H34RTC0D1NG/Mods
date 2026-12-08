@@ -26,6 +26,7 @@ public final class BackgroundManager {
     /** @return true si dibujo un fondo propio. */
     public static boolean render(GuiGraphics g, int sw, int sh) {
         long now = System.currentTimeMillis();
+        lastDraw = now; // el menu esta visible: no liberar el fondo mientras carga
 
         if (chosen == null && now - lastScan > 5000) {
             lastScan = now;
@@ -56,7 +57,6 @@ public final class BackgroundManager {
         else         { vh = Math.max(1, (int) (tw / ra)); v = (th - vh) / 2f; }
 
         g.blit(TEX, 0, 0, sw, sh, u, v, uw, vh, tw, th);
-        lastDraw = now;
         return true;
     }
 

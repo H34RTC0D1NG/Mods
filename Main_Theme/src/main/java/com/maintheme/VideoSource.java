@@ -24,7 +24,6 @@ public final class VideoSource extends BgSource {
         Thread t = new Thread(() -> run(file), "Main_Theme-Video");
         t.setDaemon(true);
         t.start();
-        Runtime.getRuntime().addShutdownHook(new Thread(this::close));
     }
 
     private void run(Path file) {
