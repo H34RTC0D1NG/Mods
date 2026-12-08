@@ -1,0 +1,44 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = mod_version
+group = mod_group_id
+base { archivesName = mod_id }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    mavenCentral()
+}
+
+neoForge {
+    version = project.neo_version
+    runs {
+        client { client() }
+    }
+    mods {
+        "${mod_id}" { sourceSet(sourceSets.main) }
+    }
+}
+
+// Decodificador de MP3 (JLayer) empaquetado dentro del mod (Jar-in-Jar)
+dependencies {
+    implementation "com.googlecode.soundlibs:jlayer:1.0.1.4"
+    jarJar("com.googlecode.soundlibs:jlayer") {
+        version { strictly '[1.0.1.4,1.1)'; prefer '1.0.1.4' }
+    }
+}
+
+tasks.withType(ProcessResources).configureEach {
+    var props = [
+        mod_id: mod_id, mod_name: mod_name, mod_version: mod_version,
+        mod_license: mod_license, mod_authors: mod_authors,
+        mod_description: mod_description, minecraft_version: minecraft_version,
+        neo_version: neo_version
+    ]
+    inputs.properties props
+    filesMatching(['META-INF/neoforge.mods.toml']) { expand props }
+}
