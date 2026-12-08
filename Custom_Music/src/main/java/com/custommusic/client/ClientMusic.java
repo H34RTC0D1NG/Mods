@@ -22,7 +22,8 @@ import java.util.stream.Stream;
 
 /**
  * Reproduce canciones de .minecraft/Music/<Zona>/ en bucle aleatorio.
- * Cualquier archivo de la carpeta se intenta reproducir (mp3, ogg, wav...).
+ * Cualquier archivo de la carpeta se intenta reproducir. Formatos soportados: mp3 y wav
+ * (ogg no: mp3spi y vorbisspi no pueden cargarse juntos, ver build.gradle).
  */
 @OnlyIn(Dist.CLIENT)
 public final class ClientMusic {
