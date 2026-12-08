@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "xp_enchanted"
+version = "${version}"
+displayName = "XP Enchanted"
+description = '''
+Añade el encantamiento Educación, que aumenta la XP que sueltan las criaturas.
+Niveles I a V: +10% a +50%. Los niveles 6 a 10 solo se consiguen con Tool Leveling+.
+'''
+
+[[dependencies.xp_enchanted]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.xp_enchanted]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
