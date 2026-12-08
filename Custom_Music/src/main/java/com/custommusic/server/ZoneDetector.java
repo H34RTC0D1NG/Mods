@@ -111,15 +111,40 @@ public final class ZoneDetector {
         return false;
     }
 
-    /** Aproximación: estar alto (y >= 90) con aire durante 40 bloques bajo los pies. */
+    /**
+     * Aproximación de isla flotante: estar parado sobre un suelo (a 4 bloques o menos de los pies),
+     * a altura 90 o más, y que debajo de ese suelo haya al menos 30 bloques de aire seguidos.
+     */
     private static boolean isFloatingIsland(ServerLevel level, BlockPos pos) {
         if (pos.getY() < 90) return false;
-        int lowest = Math.max(level.getMinBuildHeight(), pos.getY() - 40);
-        for (int y = pos.getY() - 1; y >= lowest; y--) {
-            BlockState state = level.getBlockState(new BlockPos(pos.getX(), y, pos.getZ()));
-            if (!state.isAir()) return false;
+        int x = pos.getX();
+        int z = pos.getZ();
+        int minY = level.getMinBuildHeight();
+
+        // 1) Suelo bajo los pies (la isla)
+        int surface = Integer.MIN_VALUE;
+        for (int y = pos.getY() - 1; y >= pos.getY() - 4; y--) {
+            if (!level.getBlockState(new BlockPos(x, y, z)).isAir()) {
+                surface = y;
+                break;
+            }
         }
-        return true;
+        if (surface == Integer.MIN_VALUE) return false;
+
+        // 2) Bajar por la masa de la isla hasta encontrar aire
+        int limit = Math.max(minY, surface - 60);
+        int y = surface;
+        while (y > limit && !level.getBlockState(new BlockPos(x, y, z)).isAir()) {
+            y--;
+        }
+
+        // 3) Debajo de la isla debe haber 30 bloques de aire seguidos
+        int airBlocks = 0;
+        for (; y > limit && airBlocks < 30; y--) {
+            if (!level.getBlockState(new BlockPos(x, y, z)).isAir()) return false;
+            airBlocks++;
+        }
+        return airBlocks >= 30;
     }
 
     /** Bajo tierra: sin ver el cielo y por debajo de la altura 60. */
