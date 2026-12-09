@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "D",
+    "S"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:light_gray_dye"
+    },
+    "S": {
+      "item": "satchel_adventures:brown_satchel"
+    }
+  },
+  "result": {
+    "id": "satchel_adventures:light_gray_satchel",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "satchel_adventures"
+version = "1.0.0"
+displayName = "Satchel Adventures"
+description = '''
+Una sola mochila (Satchel) con 27 espacios, disponible en 16 colores,
+y 5 mejoras que se instalan en la parte superior de la mochila.
+'''
+
+[[dependencies.satchel_adventures]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.satchel_adventures]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
