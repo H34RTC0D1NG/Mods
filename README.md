@@ -1,8 +1,6 @@
 # Mods
  
-Mods creados para Minecraft **1.21.1** con **NeoForge**.
- 
-Cada carpeta es un proyecto de Gradle independiente.
+Todos estos mods son independientes y creados para la version de Minecraft 1.21.1 - Neoforge
  
 ## Lista de mods
  
